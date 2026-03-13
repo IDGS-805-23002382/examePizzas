@@ -1,0 +1,117 @@
+{% extends 'layouts.html' %}
+{% block container %}
+<div> 
+    
+</div> 
+  <div class="max-w-6xl mx-auto mt-10 bg-blue-200 p-6 rounded-lg">
+    <form method="POST" action="{{ url_for('pizzas.agregarPizza') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <!-- DATOS DEL CLIENTE -->
+      <div class="grid grid-cols-3 gap-6 mb-6">
+        <div>
+          <label class="block font-semibold">Nombre</label>
+          <input type="text" name="nombre" class="border p-2 w-full rounded" value="{{ cliente.get('nombre', '') }}" required />
+        </div>
+
+        <div>
+          <label class="block font-semibold">Teléfono</label>
+          <input type="text" name="telefono" class="border p-2 w-full rounded" value="{{ cliente.get('telefono', '') }}" required />
+        </div>
+
+        <div>
+          <label class="block font-semibold">Fecha</label>
+          <input type="date" name="fecha" class="border p-2 w-full rounded" value="{{ cliente.get('fecha', '') }}" required />
+        </div>
+      </div>
+
+      <!-- OPCIONES DE PIZZA -->
+      <div class="grid grid-cols-3 gap-6 mb-8">
+        <!-- TAMAÑO -->
+        <div class="border p-4 rounded bg-white">
+          <h3 class="font-bold mb-3">Tamaño Pizza</h3>
+
+          <label class="block"><input type="radio" name="tamano" value="40" required />Chica $40</label>
+
+          <label class="block"><input type="radio" name="tamano" value="80" />Mediana $80</label>
+
+          <label class="block"><input type="radio" name="tamano" value="120" />Grande $120</label>
+        </div>
+
+        <!-- INGREDIENTES -->
+        <div class="border p-4 rounded bg-white">
+          <h3 class="font-bold mb-3">Ingredientes</h3>
+
+          <label class="block"><input type="checkbox" name="ingredientes" value="Jamón" />Jamón $10</label>
+
+          <label class="block"><input type="checkbox" name="ingredientes" value="Piña" />Piña $10</label>
+
+          <label class="block"><input type="checkbox" name="ingredientes" value="Champiñones" />Champiñones $10</label>
+        </div>
+
+        <!-- NUMERO DE PIZZAS -->
+        <div>
+          <label class="block font-semibold">Num. de Pizzas</label>
+
+          <input type="number" name="cantidad" class="border p-2 w-full rounded mb-3" min="1" required />
+
+          <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Agregar</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- TABLA DETALLE PEDIDO -->
+
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-bold mb-4">Detalle Pedido</h3>
+
+      <table class="w-full border">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="border p-2">Tamaño</th>
+            <th class="border p-2">Ingredientes</th>
+            <th class="border p-2">Num Pizzas</th>
+            <th class="border p-2">Subtotal</th>
+            <th class="border p-2">Acción</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for p in detalle_pedido %}
+            <tr>
+              <td class="border p-2">{{ p.tamano }}</td>
+
+              <td class="border p-2">{{ p.ingredientes }}</td>
+
+              <td class="border p-2">{{ p.cantidad }}</td>
+
+              <td class="border p-2">${{ p.subtotal }}</td>
+
+              <td class="border p-2 text-center">
+                <a href="{{ url_for('pizzas.quitar_pizza', index=loop.index0) }}" class="bg-red-500 text-white px-3 py-1 rounded">Quitar</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BOTON TERMINAR PEDIDO -->
+
+    <div class="mt-6">
+      <a href="{{ url_for('pizzas.terminarPedido') }}" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Terminar Pedido</a>
+    </div>
+
+    <!-- MENSAJE FLASH -->
+
+    {% with messages=get_flashed_messages() %}
+      {% if messages %}
+        <div class="mt-6 bg-green-200 text-green-800 p-3 rounded">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+{% endblock %}

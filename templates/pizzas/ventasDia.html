@@ -1,0 +1,55 @@
+{% extends 'layouts.html' %}
+{% block container %}
+  <div class="max-w-3xl mx-auto mt-8 px-4">
+    <!-- Tarjeta principal -->
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+      <!-- Encabezado simple -->
+      <div class="border-b border-gray-200 px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-medium text-gray-700">Ventas del Día</h2>
+          {% if ventas %}
+            <div class="flex items-center text-sm text-gray-500">
+              <svg class="w-4 h-4 mr-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              {{ ventas.0.fecha }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="p-6">
+        <!-- Lista de ventas -->
+        {% if ventas %}
+          <div class="space-y-2 mb-6">
+            {% for v in ventas %}
+              <div class="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                <span class="text-gray-600">{{ v.nombre }}</span>
+                <span class="font-medium text-gray-800">${{ v.total }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <!-- Mensaje cuando no hay ventas -->
+          <div class="text-center py-8">
+            <p class="text-sm text-gray-500">No hay ventas registradas hoy</p>
+          </div>
+        {% endif %}
+
+        <!-- Total del día -->
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-500">Total del día</span>
+            <span class="text-lg font-semibold text-gray-800">${{ total_dia or 0 }}</span>
+          </div>
+        </div>
+
+        <!-- Botón de acción -->
+        <div class="mt-6">
+          <a href="{{ url_for('pizzas.ventasDia') }}" class="inline-flex items-center justify-center w-full px-4 py-2 bg-gray-50 hover:bg-gray-100 text-sm font-medium text-gray-600 border border-gray-200 rounded transition-colors duration-150">Ver detalle de ventas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

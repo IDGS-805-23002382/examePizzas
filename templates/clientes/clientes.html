@@ -1,0 +1,61 @@
+{% extends "layouts.html" %}
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<div class="container mx-auto mt-10 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-heading">Lista de Clientes Registrados</h2>
+        <a href="{{ url_for('clientes.clientes') }}" class="text-white bg-brand hover:bg-brand-strong font-medium rounded-base text-sm px-5 py-2.5 transition-colors">
+            + Registrar Nuevo
+        </a>
+    </div>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <table class="w-full text-sm text-left text-body">
+            <thead class="text-xs text-heading uppercase bg-default-light border-b border-default-medium">
+                <tr>
+                    
+                    <th scope="col" class="px-6 py-3">Nombre Completo</th>
+                    <th scope="col" class="px-6 py-3">Direccion</th>
+                    <th scope="col" class="px-6 py-3">Telefono</th>
+                    <th scope="col" class="px-6 py-3">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for clie in cliente %}
+                <tr class="bg-white border-b hover:bg-gray-50 transition-colors">
+                    
+                    <td class="px-6 py-4">
+                        {{ clie.nombre }} {{ clie.apellidos }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ clie.direccion }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ clie.telefono }}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a >Detalles</a>
+                    </td>
+                     <td class="px-6 py-4 text-right">
+                        <a >Editar</a>
+
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a >Eliminar</a>
+
+                    </td>
+                </tr>
+                {% else %}
+                <tr class="bg-white">
+                    <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
+                        No hay clientes registrados actualmente.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
